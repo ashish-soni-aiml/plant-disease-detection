@@ -1,0 +1,8 @@
+@"
+dataset/
+plant_history.db
+static/uploads/
+__pycache__/
+venv/
+.env
+"@ | Set-Content .gitignore
