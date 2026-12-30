@@ -1,4 +1,3 @@
-@"
 # PlantCare AI 🌿
 
 AI and Deep Learning based Plant Disease Detection System.
@@ -16,4 +15,3 @@ AI and Deep Learning based Plant Disease Detection System.
 - Display prediction confidence
 - Show symptoms and prevention
 - Prediction history
-"@ | Set-Content README.md
