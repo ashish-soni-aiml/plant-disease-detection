@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlantCare AI | Disease Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}?v=4">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">🌿 PlantCare <span>AI</span></div>
+
+    <a href="/history" class="history-link">📋 Prediction History</a>
+
+</nav>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="tag">SMART AGRICULTURE SOLUTION</div>
+
+        <h1>Plant Disease <span>Detection</span></h1>
+
+        <p>
+            Upload a leaf image and let AI detect plant diseases instantly.
+        </p>
+
+    </section>
+
+
+    <section class="main-card">
+
+        <div class="section-heading">
+
+            <h2>🔍 Analyze Your Plant</h2>
+
+            <p>Upload a clear image of a plant leaf.</p>
+
+        </div>
+
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="upload-box" id="drop-area">
+
+                <div class="upload-icon">📷</div>
+
+                <h3>Upload Leaf Image</h3>
+
+                <p>Drag and drop your image here</p>
+
+                <p class="small-text">or</p>
+
+                <label for="image" class="browse-btn">
+                    Choose Image
+                </label>
+
+                <input type="file"
+                       id="image"
+                       name="image"
+                       accept=".jpg,.jpeg,.png"
+                       hidden
+                       required>
+
+                <p class="file-info">
+                    JPG, JPEG, PNG | Maximum 10 MB
+                </p>
+
+                <img id="preview"
+                     alt="Image Preview"
+                     style="display:none;">
+
+            </div>
+
+
+            <button type="submit" class="detect-btn" id="detect-btn">
+                Detect Plant Disease →
+            </button>
+
+        </form>
+
+
+        {% if error %}
+
+        <div class="error-box">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        {% if prediction %}
+
+        <div class="result-card">
+
+            <div class="result-heading">
+
+                <span>✓</span>
+
+                <h2>Detection Completed</h2>
+
+            </div>
+
+
+            {% if image_path %}
+
+            <img src="{{ image_path }}"
+                 class="result-image"
+                 alt="Uploaded leaf">
+
+            {% endif %}
+
+
+            <p class="result-label">PREDICTED DISEASE</p>
+
+            <h2 class="disease-name">
+                {{ disease_info.title }}
+            </h2>
+
+
+            <div class="confidence-header">
+
+                <span>Model Confidence</span>
+
+                <strong>{{ confidence }}%</strong>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div class="progress-fill"
+                     style="width: {{ confidence }}%;">
+
+                </div>
+
+            </div>
+
+
+            <p class="result-note">
+                Prediction generated using a Deep Learning CNN model.
+            </p>
+
+
+            <div class="disease-details">
+
+                <h3>🌱 Disease Information</h3>
+
+
+                <div class="detail-item">
+
+                    <h4>🔎 Symptoms</h4>
+
+                    <p>{{ disease_info.symptoms }}</p>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <h4>🛡️ Prevention</h4>
+
+                    <p>{{ disease_info.prevention }}</p>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <h4>💊 Treatment</h4>
+
+                    <p>{{ disease_info.treatment }}</p>
+
+                </div>
+
+            </div>
+
+
+            <p class="disclaimer">
+                Note: This is an AI-based prediction, not a confirmed
+                agricultural diagnosis. Consult an agricultural expert
+                before applying treatment.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <section class="features">
+
+        <div class="feature-card">
+
+            <div>🧠</div>
+
+            <h3>Deep Learning</h3>
+
+            <p>CNN based disease classification.</p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div>⚡</div>
+
+            <h3>Fast Detection</h3>
+
+            <p>Get predictions within seconds.</p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div>🌱</div>
+
+            <h3>Plant Health</h3>
+
+            <p>Helps identify visible leaf diseases.</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>© 2026 PlantCare AI | AI & Deep Learning Project</p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='script.js') }}?v=4"></script>
+
+</body>
+
+</html>

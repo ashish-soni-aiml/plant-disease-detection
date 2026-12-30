@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | PlantCare AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}?v=5">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌿 PlantCare <span>AI</span></div>
+    <a href="/" class="history-link">← Back to Home</a>
+</nav>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="tag">YOUR PREDICTION RECORDS</div>
+        <h1>Prediction <span>History</span></h1>
+        <p>View your previously detected plant diseases.</p>
+    </section>
+
+    <section class="history-card">
+
+        <h2>📋 Detection Records</h2>
+
+        <p class="history-count">
+            Total Predictions: {{ records|length }}
+        </p>
+
+        {% if records %}
+
+        <div class="history-grid">
+
+            {% for record in records %}
+
+            <div class="history-item">
+
+                <img src="{{ record['image_path'] }}"
+                     alt="Plant leaf image"
+                     class="history-image">
+
+                <div class="history-content">
+
+                    <h3>{{ record['disease'] }}</h3>
+
+                    <p>
+                        <strong>Confidence:</strong>
+                        {{ record['confidence'] }}%
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ record['prediction_date'] }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-history">
+            <div>🌱</div>
+            <h3>No Prediction History</h3>
+            <p>Your detection records will appear here.</p>
+            <a href="/" class="browse-btn">Start Detection</a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 PlantCare AI | AI & Deep Learning Project</p>
+</footer>
+
+</body>
+</html>
